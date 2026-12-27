@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Store | Product Catalog</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">SAMPLE<span>STORE.</span></a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#catalog">Products</a>
+            <a href="#categories">Categories</a>
+        </div>
+
+        <div class="cart">
+            <span>Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="hero-tag">DISCOVER OUR COLLECTION</p>
+                <h1>Find Something<br>You'll Love.</h1>
+                <p class="hero-description">
+                    Explore our collection of everyday essentials,
+                    electronics and accessories.
+                </p>
+                <a href="#catalog" class="shop-button">Explore Products</a>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="catalog">
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">OUR COLLECTION</p>
+                    <h2>Explore Products</h2>
+                </div>
+                <p id="product-count">Loading products...</p>
+            </div>
+
+            <div class="catalog-controls" id="categories">
+                <div class="category-filters" id="category-filters">
+                    <button class="filter-button active" data-category="All">All</button>
+                    <button class="filter-button" data-category="Home">Home</button>
+                    <button class="filter-button" data-category="Electronics">Electronics</button>
+                    <button class="filter-button" data-category="Office">Office</button>
+                    <button class="filter-button" data-category="Accessories">Accessories</button>
+
+                </div>
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                >
+            </div>
+
+            <div id="product-container" class="product-grid">
+                <p class="loading-message">Loading products...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="logo">SAMPLE<span>STORE.</span></a>
+        <p>Discover products for everyday living.</p>
+        <p class="copyright">© 2026 Sample Store. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

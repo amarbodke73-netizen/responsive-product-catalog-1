@@ -73,3 +73,53 @@ The application displays a product with negative stock as Out of Stock instead o
 2. Open index.html.
 3. Run the file using the Live Server extension.
 4. The product catalog will load in the browser.
+
+
+## Task 2: Implement Cart Interactions
+
+### Objective
+Implemented shopping cart functionality for the simulated retail storefront.
+
+### Features
+- Add products to cart.
+- Increase and decrease product quantities.
+- Remove products from cart.
+- Prevent quantities from exceeding available stock.
+- Calculate individual product totals and cart subtotal.
+- Display cart item count.
+- Handle empty cart state.
+
+### Input Data
+Used the supplied practice-data.csv containing fictional product records.
+
+Fields used:
+- product_id
+- name
+- category
+- price
+- stock
+
+### Assumptions
+- Original stock values are used as quantity limits.
+- Cart information is temporary and resets after refreshing the page.
+- No actual inventory or payment system is connected.
+- Duplicate product IDs are handled using unique internal cart identifiers.
+
+### Validation
+Three test cases were completed:
+
+1. Normal cart operations – PASS
+2. Empty cart – PASS
+3. Stock quantity limit – PASS
+
+Screenshots are available in the evidence folder.
+
+### Setup
+1. Open the project folder in VS Code.
+2. Run index.html using Live Server.
+3. Add products and test the cart interactions.
+
+### Limitations
+- Cart data is not stored permanently.
+- No checkout or payment functionality.
+- Stock values are not updated in the original CSV.

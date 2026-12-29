@@ -1,0 +1,5 @@
+
+Test_ID,Test_Case,Input_Steps,Expected_Result,Observed_Result,Status,Evidence
+T2-01,Normal cart operation,"Add products, increase and decrease quantity, remove product","Cart updates correctly and subtotal is calculated","Cart operations and subtotal work correctly",PASS,evidence/task2-normal-cart.png
+T2-02,Empty cart,"Remove all products from cart","Empty cart message and subtotal ₹0.00","Empty cart message and ₹0.00 subtotal displayed",PASS,evidence/task2-empty-cart.png
+T2-03,Stock limit,"Add product until stock limit and try to increase further","Quantity cannot exceed available stock","Quantity remained within stock limit",PASS,evidence/task2-stock-limit.png

@@ -123,3 +123,45 @@ Screenshots are available in the evidence folder.
 - Cart data is not stored permanently.
 - No checkout or payment functionality.
 - Stock values are not updated in the original CSV.
+
+
+## Task 3: Integrate Mock Product API
+
+### Objective
+Loaded the product catalog from a local JSON file using a mock fetch function. The project remains a frontend-only simulation and does not connect to a real API or production system.
+
+### Input and Working Output
+- Original input: `practice-data.csv` (24 records).
+- Supplied JSON reference: `mock-input.json` (24 records).
+- Working JSON output: `data/products.json`.
+- Invalid test input: `data/test-invalid.json`, created from the supplied invalid test CSV.
+
+The working JSON preserves the original five fields: `product_id` (text identifier), `name` (text), `category` (text), `price` (numeric value; source unit not specified), and `stock` (non-negative whole-number quantity). No currency unit is assumed.
+
+### Features and Decisions
+- Loads JSON data through `fetch()` inside `mockFetchProducts()`.
+- Displays a loading message while the mock request is processed.
+- Displays an empty-state message when the JSON array has no records.
+- Displays an error message if the mock request fails or the JSON data is invalid.
+- Validates required fields, non-negative numeric prices, and non-negative whole-number stock values. Invalid records are rejected; values are not silently replaced.
+- Preserves all 24 source records, including repeated product IDs, by assigning a unique internal cart key to each record.
+- Keeps the existing search, category filters and cart interactions.
+
+### Validation Modes
+Use these query strings in the browser after the page URL:
+- Normal case: no query string.
+- Empty case: `?test=empty`.
+- Invalid stock case: `?test=invalid`.
+- Mock API error case: `?test=error`.
+
+Results and screenshots are recorded in `validation-task3.csv` and the `evidence` folder after browser testing.
+
+### Setup
+1. Open the project folder in VS Code.
+2. Run `index.html` using Live Server.
+3. Use the validation modes above to test the normal, empty, invalid and error states.
+
+### Limitations
+- The mock API reads local JSON and is not a real backend service.
+- Product data is fictional and stored locally.
+- Cart data resets after refreshing the page.

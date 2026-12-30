@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T3-01,Normal JSON input,24 products displayed,24 products loaded and displayed correctly,PASS,evidence/task3-normal-products.png
+T3-02,Empty JSON input,No products available message displayed,No products available message displayed,PASS,evidence/task3-empty-response.png
+T3-03,Invalid stock value,Invalid record rejected with error message,Invalid product data at record 25 error displayed,PASS,evidence/task3-invalid-data.png
+T3-04,Mock API error,Unable to load products message displayed,Unable to load products. Simulated mock API error displayed,PASS,evidence/task3-api-error.png

@@ -423,32 +423,82 @@ if (cartLink) {
     });
 }
 
-fetch("data/practice-data.csv")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Unable to load product data.");
+function validateProducts(productList) {
+    if (!Array.isArray(productList)) {
+        throw new Error("Product data must be a JSON array.");
+    }
+
+    productList.forEach((product, index) => {
+        const validFields =
+            product.product_id !== undefined && String(product.product_id).trim() !== "" &&
+            product.name !== undefined && String(product.name).trim() !== "" &&
+            product.category !== undefined && String(product.category).trim() !== "";
+
+        const price = Number(product.price);
+        const stock = Number(product.stock);
+
+        if (!validFields || product.price === undefined || product.price === "" ||
+            product.stock === undefined || product.stock === "" ||
+            !Number.isFinite(price) || price < 0 ||
+            !Number.isInteger(stock) || stock < 0) {
+            throw new Error(`Invalid product data at record ${index + 1}. Check required fields, price and stock.`);
         }
 
-        return response.text();
-    })
-    .then(csvText => {
-        products = parseCSV(csvText);
+        product.price = price;
+        product.stock = stock;
+    });
+}
 
-        products = products.filter(product =>
-            product.product_id &&
-            product.name &&
-            product.category &&
-            product.price !== "" &&
-            product.stock !== ""
-        );
+async function mockFetchProducts() {
+    const testMode = new URLSearchParams(window.location.search).get("test");
+
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    if (testMode === "error") {
+        throw new Error("Simulated mock API error.");
+    }
+
+    if (testMode === "empty") {
+        return [];
+    }
+
+    const dataFile = testMode === "invalid"
+        ? "data/test-invalid.json"
+        : "data/products.json";
+
+    const response = await fetch(dataFile);
+
+    if (!response.ok) {
+        throw new Error("Unable to fetch product data.");
+    }
+
+    return response.json();
+}
+
+async function loadProducts() {
+    productCount.textContent = "Loading products...";
+    productContainer.innerHTML = "<p class='loading-message'>Loading products...</p>";
+
+    try {
+        products = await mockFetchProducts();
+        validateProducts(products);
+
+        if (products.length === 0) {
+            productCount.textContent = "0 products";
+            productContainer.innerHTML = "<p class='empty-message'>No products available.</p>";
+            return;
+        }
 
         assignProductImages(products);
         renderProducts();
         renderCart();
-    })
-    .catch(error => {
+    } catch (error) {
+        products = [];
+        productCount.textContent = "Products unavailable";
         productContainer.innerHTML =
-            "<p class='empty-message'>Unable to load products. Please check the CSV file.</p>";
-
+            `<p class='error-message'>Unable to load products. ${error.message}</p>`;
         console.error(error);
-    });
+    }
+}
+
+loadProducts();

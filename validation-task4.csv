@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T4-01,Keyboard navigation,Interactive elements reachable using keyboard with visible focus,Keyboard navigation and visible focus highlight worked,PASS,evidence/task4-keyboard.png
+T4-02,Mobile width 375px,Layout fits without horizontal scrolling,Layout displayed correctly at 375px,PASS,evidence/task4-mobile-375.png
+T4-03,Mobile width 425px,Layout fits without horizontal scrolling,Layout displayed correctly at 425px,PASS,evidence/task4-mobile-425.png
+T4-04,Tablet width 768px,Layout fits without horizontal scrolling,Layout displayed correctly at 768px,PASS,evidence/task4-tablet-768.png
+T4-05,Normal product data,24 products displayed,24 products loaded and displayed correctly,PASS,evidence/task3-normal-products.png
+T4-06,Empty product data,No products available message displayed,No products available message displayed,PASS,evidence/task3-empty-response.png
+T4-07,Invalid stock value,Invalid record rejected with error message,Invalid product data at record 25 error displayed,PASS,evidence/task3-invalid-data.png

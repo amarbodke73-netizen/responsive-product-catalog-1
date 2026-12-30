@@ -194,3 +194,63 @@ Four browser test cases were completed successfully. Expected results, observed 
 - Product data is fictional and stored locally.
 - Cart data resets after refreshing the page.
 - No real payment or inventory management system is connected.
+
+## Task 4 – Test Accessibility and Deploy
+
+### Objective
+Test the responsive retail storefront for keyboard accessibility and mobile responsiveness, then deploy a test-only demo.
+
+### Tools Used
+- HTML5, CSS3 and JavaScript
+- Visual Studio Code
+- Google Chrome Developer Tools
+- Live Server
+- Git and GitHub
+- GitHub Pages
+
+### Accessibility Testing
+Keyboard navigation was tested using Tab, Shift + Tab and Enter. Interactive elements were reachable using the keyboard, and visible focus highlighting was observed.
+
+### Responsive Testing
+
+The storefront was tested at these viewport sizes:
+
+| Viewport | Observed Result | Status |
+|---|---|---|
+| 375 × 812 | Layout displayed correctly | PASS |
+| 425 × 844 | Layout displayed correctly | PASS |
+| 768 × 1024 | Layout displayed correctly | PASS |
+
+No unwanted horizontal scrolling or cut-off content was observed during these tests.
+
+### Validation Evidence
+The file `validation-task4.csv` contains the recorded expected and observed results.
+
+Screenshots are stored in the `evidence` folder:
+- task4-keyboard.png
+- task4-mobile-375.png
+- task4-mobile-425.png
+- task4-tablet-768.png
+
+Normal, empty and invalid product-data scenarios were also included using the previously verified Task 3 test evidence.
+
+### Assumptions and Decisions
+- The existing Task 3 storefront was used as the baseline.
+- The supplied fictional product data was retained.
+- No real customer records or confidential information were used.
+- Standard mobile and tablet viewport sizes were selected for testing.
+- GitHub Pages is used for a test-only static demonstration.
+
+### Limitations
+- The demo is a frontend-only practice project.
+- The mock API uses local JSON data and is not a real backend.
+- No real payment, checkout or inventory service is connected.
+- Testing was performed at selected viewport sizes and with basic keyboard navigation; it is not a full formal accessibility audit.
+
+### Deployment
+Deployment platform: GitHub Pages
+
+Demo URL: https://amarbodke73-netizen.github.io/responsive-product-catalog-1/?utm_source=chatgpt.com
+
+### Conclusion
+The storefront passed the recorded keyboard navigation and responsive layout tests. Validation results and screenshots were saved, and the project was prepared for test-only deployment.
